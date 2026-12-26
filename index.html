@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ur-Latn"><head><meta charset="utf-8">
+<title>Phone Bazaar</title>
+<meta name="claude:search" content="Mobile Sauda, a demo used mobile marketplace across Pakistan to buy, sell and exchange phones. Visitors search, filter and compare phone ads and message on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#fff;--card:#f3f4f6;--ink:#111318;--line:#d9dce1;--acc:#22a06b;--on:#111318;background:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 20px 90px}
+h1{font-size:2rem;margin:8px 0;line-height:1.15}h3{margin:4px 0}
+.logo{font-weight:800;font-size:1.2rem}.logo b{background:var(--acc);color:var(--on);border-radius:6px;padding:2px 8px;margin-right:6px}
+input,select{width:100%;padding:10px;margin:4px 0;font:inherit;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+input[type=checkbox]{width:auto;margin-right:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+article,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+article img{width:100%;max-height:300px;object-fit:contain}
+.btn,button{display:block;text-align:center;background:var(--acc);color:var(--on);padding:10px;margin-top:8px;border:0;border-radius:6px;font:inherit;font-weight:700;text-decoration:none}
+.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.warn{border:2px solid var(--acc);border-radius:8px;padding:10px}
+#plus{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:30px;padding:0}
+main:not(.open)>#req{display:none!important}
+header{background:#111318;color:#fff;border-radius:14px;padding:20px;text-align:center}header h1{margin:16px 0 4px}header .logo{letter-spacing:1px}header p{margin:0 0 10px}.status{color:#146c47;font-weight:700}
+#help{position:fixed;left:18px;bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#111318;color:#fff;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none}
+#acct{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}#acct button{margin:0;padding:8px 14px}#who{overflow-wrap:anywhere}
+</style></head><body><main>
+<div id="acct"><span id="who"></span><button id="loginBtn" class="alt">Login / Sign up</button><button id="logout" class="alt" hidden>Logout</button></div>
+<div id="auth" class="panel" hidden><h3>Login karein</h3>
+<input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+<input id="pw" type="password" placeholder="Password (kam az kam 6 huroof)" aria-label="Password" autocomplete="current-password">
+<button id="in">Login</button><button id="new" class="alt">Naya account banayein</button>
+<button id="google" class="alt">Google se login</button><button id="forgot" class="alt">Password bhool gaye?</button>
+<p id="amsg" role="status"></p></div>
+<header><div class="logo">MOBILE SAUDA<br><small>PAKISTAN 🇵🇰</small></div>
+<h1>Find Your Next Phone.</h1><p>Buy • Sell • Exchange</p>
+<input id="q" type="search" placeholder="Search mobile phones…" aria-label="Search">
+<div class="row"><button id="sell">Sell Phone</button><button id="exch">Exchange</button></div></header>
+<p class="warn">Pehle khud poora phone check karein, phir payment karein. Check kiye baghair advance na dein.</p>
+<h3>Apni location select karein</h3>
+<div class="row f">
+<select id="fb" aria-label="Brand"></select><select id="fv" aria-label="Province"></select><select id="fy" aria-label="City"></select><input id="fa" placeholder="Area likhein" aria-label="Area">
+<select id="fp" aria-label="Price"><option value="">Har qeemat</option><option value="0-25000">25,000 tak</option><option value="25001-50000">25,000 se 50,000</option><option value="50001-100000">50,000 se 1 lakh</option><option value="100001-99999999">1 lakh se upar</option></select>
+<select id="ft" aria-label="PTA"></select><select id="fc" aria-label="New ya Used"></select>
+</div>
+<div id="box" class="panel" hidden><h3 id="head">Naya ad</h3>
+<select id="br" aria-label="Brand"></select><input id="nm" placeholder="Model" aria-label="Model">
+<select id="st" aria-label="Storage"></select><select id="pt" aria-label="PTA status"></select>
+<input id="bt" placeholder="Battery health % (iPhone)" aria-label="Battery health" inputmode="numeric">
+<select id="cn" aria-label="New ya Used"></select><select id="gr" aria-label="Grade"></select>
+<select id="pv" aria-label="Ad ka province"></select><select id="cy" aria-label="Ad ka city"></select><input id="ar" placeholder="Area (misaal: Johar Town)" aria-label="Ad ka area"><input id="pr" placeholder="Demand price (Rs.)" aria-label="Price" inputmode="numeric">
+<label>Photo<input type="file" id="ph" accept="image/*"></label>
+<label><input type="checkbox" id="ft2">Featured ad</label>
+<button id="save">Save karein</button><p id="msg" role="status"></p></div>
+<div id="cmp" class="panel" hidden></div>
+<h2>Latest Mobile Ads</h2>
+<div id="list"></div><div id="req" class="panel">
+<h3>Phone bechein ya exchange karein</h3>
+<select id="t" aria-label="Kaam"><option>Bechna</option><option>Exchange</option></select>
+<input id="m" placeholder="Aap ka phone model" aria-label="Aap ka phone">
+<select id="v" aria-label="Aap ka province"></select><select id="y" aria-label="Aap ka city"></select><input id="a" placeholder="Aap ka area" aria-label="Aap ka area">
+<input id="p" placeholder="Qeemat (Rs.)" aria-label="Aap ki qeemat" inputmode="numeric">
+<a class="btn" id="send" target="_blank" rel="noopener">WhatsApp pe request bhejein</a></div>
+<a id="help" target="_blank" rel="noopener">Chat Support</a>
+<button id="plus" aria-label="Naya ad" hidden>+</button>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== LOGIN SETTINGS: Firebase console se apni values yahan paste karein =====
+const FIREBASE_CONFIG={
+ apiKey:"",
+ authDomain:"",
+ projectId:"",
+ appId:""
+};
+</script>
+<script>
+const $=id=>document.getElementById(id),NUMBER="923122729850";
+const wa=x=>"https://wa.me/"+NUMBER+"?text="+encodeURIComponent(x);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const B=["Apple","Samsung","Vivo","Oppo","Xiaomi","Other"];
+const L={Punjab:["Lahore","Faisalabad","Multan","Gujranwala","Rawalpindi","Attock"],Sindh:["Karachi","Hyderabad","Sukkur"],"Khyber Pakhtunkhwa":["Peshawar","Mardan","Abbottabad","Swat"],Balochistan:["Quetta","Gwadar","Khuzdar"],Islamabad:["Islamabad"],"Gilgit-Baltistan":["Gilgit","Skardu","Hunza"],"Azad Kashmir":["Muzaffarabad","Mirpur","Kotli"]};
+const prov=c=>Object.keys(L).find(k=>L[k].includes(c))||"";
+const cityOf=d=>d[13]||"Karachi";
+const P=["PTA","Non-PTA","JV"],C=["Used","New"];
+function fill(id,list,all){$(id).innerHTML=(all?`<option value="">${all}</option>`:"")+list.map(x=>`<option>${x}</option>`).join("")}
+fill("fb",B,"Sab brands");fill("ft",P,"PTA / Non-PTA");fill("fc",C,"New / Used");
+fill("br",B);function loc(p,c,all){fill(p,Object.keys(L),all&&"All Pakistan");const cities=()=>fill(c,$(p).value?L[$(p).value]:Object.values(L).flat(),all&&"Sab cities");cities();$(p).addEventListener("input",()=>{cities();if(all)draw();else form()})}
+loc("fv","fy",true);loc("pv","cy");loc("v","y");fill("pt",P);fill("cn",C);fill("gr",["A","B","C"]);fill("st",["64GB","128GB","256GB","512GB","1TB"]);
+// d: brand,model,storage,price,area,grade,photo,pta,battery,condition,verified,featured,sold
+const samples=[["Apple","iPhone 15 Pro","256GB","250000","Gulberg","A","","PTA","95","Used",false,false,false,"Lahore"],["Apple","iPhone 13 Pro","256GB","125000","Johar Town","A","","PTA","86","Used",false,false,false,"Lahore"],["Samsung","Galaxy S23","256GB","95000","Saddar","A","","PTA","","Used",false,false,false,"Karachi"]].map((d,i)=>({id:"s"+i,d,sample:true}));
+let saved=[],col=null,user=null,auth=null,edit=null,picked=[],ask="";
+const all=()=>[...saved,...samples];
+const num=v=>Number(String(v).replace(/\D/g,""));
+const rs=v=>"Rs. "+num(v).toLocaleString("en-PK");
+function card({id,d,sample,uid}){const[br,nm,st,pr,ar,gr,img,pta,bat,cn,vr,ft,sold]=d,name=esc(br+" "+nm);
+return `<article data-id="${esc(id)}">${/^data:image\/jpeg;base64,/.test(img)?`<img src="${esc(img)}" alt="${name}">`:""}
+<h3>${name}</h3><div>${[ft&&"★ Featured",sample&&"Sample ad"].filter(Boolean).join(", ")}</div>
+<div>${[st,pta,cn,"Grade "+gr,bat&&"Battery "+bat+"%",ar,cityOf(d)].filter(Boolean).map(esc).join(", ")}</div><h3>${rs(pr)}</h3><div class="status">${sold?"Sold":"Available"}</div>
+${sold?"":`<a class="btn" target="_blank" rel="noopener" href="${esc(wa(`Assalam o alaikum, mujhe ${br} ${nm} (${rs(pr)}) chahiye. Kya yeh available hai?`))}">WhatsApp pe baat karein</a>`}
+<div class="row"><button class="alt" data-do="cmp">${picked.includes(id)?"Compare se hatayein":"Compare"}</button>
+<a class="btn alt" target="_blank" rel="noopener" href="${esc(wa(`Report: ${br} ${nm}, ${rs(pr)}, ${ar}, ${cityOf(d)}. Wajah: `))}">Report Ad</a></div>
+${user&&uid===user.uid?`<div class="row"><button class="alt" data-do="edit">Edit</button><button class="alt" data-do="sold">${sold?"Unsold":"Sold"}</button><button class="alt" data-do="del">${ask==id?"Pakka delete?":"Delete"}</button></div>`:""}</article>`}
+function draw(){const[lo,hi]=($("fp").value||"0-99999999").split("-").map(Number),s=$("q").value.toLowerCase();
+const show=all().filter(({d})=>(d[0]+" "+d[1]).toLowerCase().includes(s)&&(!$("fb").value||d[0]==$("fb").value)&&(!$("fv").value||prov(cityOf(d))==$("fv").value)&&(!$("fy").value||cityOf(d)==$("fy").value)&&d[4].toLowerCase().includes($("fa").value.trim().toLowerCase())&&(!$("ft").value||d[7]==$("ft").value)&&(!$("fc").value||d[9]==$("fc").value)&&num(d[3])>=lo&&num(d[3])<=hi).sort((x,y)=>!!y.d[11]-!!x.d[11]);
+$("list").innerHTML=show.map(card).join("")||"<p>Koi phone nahi mila. Filter badlein.</p>";
+const two=picked.map(i=>all().find(x=>x.id==i)).filter(Boolean);$("cmp").hidden=!two.length;
+$("cmp").innerHTML="<h3>Compare</h3><div class='row'>"+two.map(({d})=>`<div>${[d[0]+" "+d[1],rs(d[3]),d[2],d[7],d[9],"Grade "+d[5],d[8]&&"Battery "+d[8]+"%",d[4],cityOf(d)].filter(Boolean).map(esc).join("<br>")}</div>`).join("")+"</div>"}
+const F={br:0,nm:1,st:2,pr:3,ar:4,gr:5,pt:7,bt:8,cn:9};
+$("list").onclick=async e=>{const b=e.target.closest("button[data-do]");if(!b)return;
+const id=b.closest("article").dataset.id,x=all().find(y=>y.id==id),k=b.dataset.do;
+if(k=="cmp"){picked=picked.includes(id)?picked.filter(i=>i!=id):[...picked,id].slice(-2)}
+else if(k=="edit"){edit=x;$("pv").value=prov(cityOf(x.d));$("pv").dispatchEvent(new Event("input"));$("cy").value=cityOf(x.d);for(const f in F)$(f).value=x.d[F[f]]||"";$("ft2").checked=!!x.d[11];$("head").textContent="Ad edit";$("box").hidden=false;$("box").scrollIntoView()}
+else try{if(k=="sold"){const d=[...x.d];d[12]=!d[12];await col.doc(id).set({uid:user.uid,d})}
+else if(ask!=id){ask=id}else{await col.doc(id).delete()}}catch(err){b.textContent="Nahi hua, dobara try karein";return}
+draw()};
+$("plus").onclick=()=>{if(!user)return showAuth("Ad lagane ke liye pehle login karein.");edit=null;$("head").textContent="Naya ad";for(const f of["nm","pr","bt","ph"])$(f).value="";$("ft2").checked=false;$("msg").textContent="";$("box").hidden=!$("box").hidden;if(!$("box").hidden)$("box").scrollIntoView()};
+$("save").onclick=async()=>{const say=x=>$("msg").textContent=x;
+if(!$("nm").value.trim()||!num($("pr").value))return say("Model aur qeemat likhein.");
+if(!col||!user)return say("Save karne ke liye login karein.");
+$("save").disabled=true;
+try{let img=edit?edit.d[6]:"";const file=$("ph").files[0];
+if(file){const im=await createImageBitmap(file),k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+img=c.toDataURL("image/jpeg",.7);
+if(img.length>900000)return say("Photo bohat bari hai, doosri photo lein."),$("save").disabled=false}
+const v=f=>$(f).value.trim();
+await col.doc(edit?edit.id:"a"+Date.now()+user.uid.slice(0,6)).set({uid:user.uid,d:[v("br"),v("nm"),v("st"),v("pr"),v("ar"),v("gr"),img,v("pt"),v("bt"),v("cn"),false,$("ft2").checked,edit?!!edit.d[12]:false,v("cy")]});
+edit=null;$("box").hidden=true}catch(e){say("Save nahi hua, dobara try karein.")}
+$("save").disabled=false};
+function form(){$("send").href=wa(`Request: ${$("t").value}\nPhone: ${$("m").value}\nLocation: ${$("a").value}, ${$("y").value}, ${$("v").value}\nQeemat: Rs. ${$("p").value}`)}
+for(const[id,k]of[["sell","Bechna"],["exch","Exchange"]])$(id).onclick=()=>{$("t").value=k;form();document.querySelector("main").classList.add("open");$("req").scrollIntoView()};
+for(const f of["t","m","a","p","y"])$(f).oninput=form;
+for(const f of["q","fv","fy","fb","fa","fp","ft","fc"])$(f).oninput=draw;
+$("help").href=wa("Assalam o alaikum, mujhe Mobile Sauda ke baare mein madad chahiye.");
+draw();form();
+const say=x=>$("amsg").textContent=x;
+function showAuth(m){$("auth").hidden=false;say(auth?m||"":"Login abhi set up nahi hua.");$("auth").scrollIntoView()}
+$("loginBtn").onclick=()=>$("auth").hidden?showAuth():$("auth").hidden=true;
+const ERR={"auth/invalid-credential":"Email ya password ghalat hai.","auth/email-already-in-use":"Is email ka account pehle se hai.","auth/weak-password":"Password kam az kam 6 huroof ka ho.","auth/invalid-email":"Sahi email likhein.","auth/missing-email":"Pehle email likhein.","auth/missing-password":"Password likhein.","auth/too-many-requests":"Bohat koshishein hui, thori der baad try karein.","auth/unauthorized-domain":"Yeh domain Firebase mein add nahi hai."};
+async function run(fn,ok){if(!auth)return say("Login abhi set up nahi hua.");say("Intezar karein…");try{await fn();say(ok||"")}catch(e){say(ERR[e.code]||"Nahi hua, dobara try karein.")}}
+const em=()=>$("em").value.trim(),pw=()=>$("pw").value;
+$("in").onclick=()=>run(()=>auth.signInWithEmailAndPassword(em(),pw()));
+$("new").onclick=()=>run(()=>auth.createUserWithEmailAndPassword(em(),pw()));
+$("google").onclick=()=>run(()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()));
+$("forgot").onclick=()=>run(()=>auth.sendPasswordResetEmail(em()),"Agar account hai to reset link email par bhej diya gaya hai.");
+$("logout").onclick=()=>auth.signOut();
+$("plus").hidden=false;
+if(FIREBASE_CONFIG.apiKey&&window.firebase){
+firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();col=firebase.firestore().collection("ads");
+auth.onAuthStateChanged(u=>{user=u;$("who").textContent=u?u.email:"";$("loginBtn").hidden=!!u;$("logout").hidden=!u;if(u){$("auth").hidden=true;$("pw").value=""}else{$("box").hidden=true;edit=null}draw()});
+col.onSnapshot(s=>{saved=s.docs.map(x=>{const{d,uid}=x.data();return{id:x.id,uid,d:(Array.isArray(d)?d:[]).concat(Array(14).fill("")).slice(0,14).map(v=>typeof v=="boolean"?v:String(v??""))}}).sort((a,b)=>b.id.localeCompare(a.id));draw()},()=>{});
+}
+</script></body></html>
